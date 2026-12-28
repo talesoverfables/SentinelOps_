@@ -7,6 +7,7 @@ RUN npm ci --omit=dev
 # Stage 2: minimal runtime. npm/npx are not needed at runtime, and the npm bundled in the
 # base image carries its own dependency CVEs, so remove it from the final image.
 FROM node:22-alpine
+RUN apk upgrade --no-cache
 WORKDIR /app
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=deps /app/node_modules ./node_modules
